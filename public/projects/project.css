@@ -1,0 +1,180 @@
+/* ── project.css — Shared styles for all project detail pages ── */
+
+/* ── Back link in nav ───────────────────── */
+.back-link {
+  display:inline-flex; align-items:center; gap:8px;
+  font-family: var(--font-mono); font-size:13px; color:var(--muted);
+  border:1px solid var(--line); padding:8px 18px; border-radius:100px;
+  transition:color .2s ease, border-color .2s ease;
+}
+.back-link:hover { color:var(--text); border-color:var(--subtle); }
+
+/* ── Project Hero ───────────────────────── */
+.proj-hero {
+  position:relative; height:85vh; min-height:520px;
+  overflow:hidden; margin-top:60px; /* offset for fixed nav */
+}
+.proj-hero-img {
+  width:100%; height:100%; object-fit:cover;
+  transform:scale(1.05);
+  transition:transform 8s cubic-bezier(.19,1,.22,1);
+}
+.proj-hero:hover .proj-hero-img { transform:scale(1.0); }
+.proj-hero-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0%,
+    rgba(0,0,0,0.3) 40%,
+    rgba(0,0,0,0.85) 100%
+  );
+}
+.proj-hero-label {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:48px 80px;
+}
+.proj-hero-num {
+  font-family:var(--font-mono); font-size:12px; color:rgba(255,255,255,0.5);
+  letter-spacing:2px; text-transform:uppercase;
+  display:block; margin-bottom:12px;
+}
+.proj-hero-title {
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(40px,6vw,78px); line-height:1.0;
+  letter-spacing:-0.025em; color:#fff;
+  margin-bottom:12px;
+}
+.proj-hero-role {
+  font-family:var(--font-mono); font-size:13px; color:rgba(255,255,255,0.55);
+  text-transform:uppercase; letter-spacing:1px;
+}
+
+/* ── Project Main ───────────────────────── */
+.proj-main { padding:80px 0 120px; }
+
+/* ── Stats Bar ──────────────────────────── */
+.proj-stats-bar {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line); border-radius:var(--radius-lg);
+  overflow:hidden; margin-bottom:80px;
+}
+.pstat {
+  padding:28px 32px; border-right:1px solid var(--line);
+  background:var(--panel);
+}
+.pstat:last-child { border-right:none; }
+.pstat-val {
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(22px,3vw,32px); color:var(--text);
+  margin-bottom:6px;
+}
+.pstat-lbl { font-size:12.5px; color:var(--muted); }
+
+/* ── Project Layout ─────────────────────── */
+.proj-layout {
+  display:grid; grid-template-columns:1fr 300px; gap:80px;
+  align-items:start;
+}
+
+/* ── Body Sections ──────────────────────── */
+.proj-section { margin-bottom:64px; }
+.proj-section h2 {
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(22px,2.5vw,28px); color:var(--text);
+  margin-bottom:20px;
+  padding-bottom:16px; border-bottom:1px solid var(--line);
+}
+.proj-section p {
+  font-size:15.5px; color:#aeaeb2; line-height:1.85;
+  margin-bottom:16px;
+}
+.proj-section p strong { color:var(--text); font-weight:500; }
+
+/* ── Steps ──────────────────────────────── */
+.proj-steps { display:flex; flex-direction:column; gap:0; }
+.step {
+  display:grid; grid-template-columns:52px 1fr; gap:20px;
+  padding:24px 0; border-bottom:1px solid var(--line-2);
+}
+.step:last-child { border-bottom:none; }
+.step-num {
+  font-family:var(--font-mono); font-size:13px; color:var(--subtle);
+  padding-top:2px;
+}
+.step h4 {
+  font-family:var(--font-display); font-weight:600;
+  font-size:17px; color:var(--text); margin-bottom:8px;
+}
+.step p { font-size:14.5px; color:#86868b; line-height:1.75; margin:0; }
+
+/* ── Outcomes ───────────────────────────── */
+.proj-outcomes { padding-left:0; display:flex; flex-direction:column; gap:14px; }
+.proj-outcomes li {
+  font-size:15px; color:#aeaeb2; line-height:1.7;
+  padding:14px 18px; background:var(--panel);
+  border:1px solid var(--line); border-radius:var(--radius);
+  list-style:none; position:relative; padding-left:36px;
+}
+.proj-outcomes li::before {
+  content:"✓"; position:absolute; left:14px; top:14px;
+  color:var(--text); font-size:13px; font-weight:600;
+}
+.proj-outcomes li strong { color:var(--text); font-weight:500; }
+
+/* ── Sidebar ─────────────────────────────── */
+.proj-sidebar { position:sticky; top:80px; }
+.sidebar-block {
+  padding:20px 0; border-bottom:1px solid var(--line);
+}
+.sidebar-block:first-child { border-top:1px solid var(--line); }
+.sidebar-block h4 {
+  font-family:var(--font-mono); font-size:10.5px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:1.5px; margin-bottom:10px;
+}
+.sidebar-block p { font-size:14px; color:var(--text); }
+.sidebar-cta {
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  margin-top:28px; width:100%; border-radius:var(--radius);
+  padding:14px; text-align:center;
+  font-size:13px;
+}
+
+/* ── Project Nav Footer ─────────────────── */
+.proj-nav-footer {
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:1px solid var(--line); padding-top:48px; margin-top:80px;
+  gap:24px; flex-wrap:wrap;
+}
+.proj-prev {
+  font-family:var(--font-mono); font-size:13px; color:var(--muted);
+  transition:color .2s ease;
+}
+.proj-prev:hover { color:var(--text); }
+.proj-next {
+  display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+}
+.pnf-label {
+  font-family:var(--font-mono); font-size:11px; color:var(--muted);
+  text-transform:uppercase; letter-spacing:1px;
+}
+.pnf-title {
+  font-family:var(--font-display); font-weight:600; font-size:18px;
+  color:var(--text); transition:opacity .2s ease;
+}
+.proj-next:hover .pnf-title { opacity:0.75; }
+
+/* ── Responsive ─────────────────────────── */
+@media (max-width:900px) {
+  .proj-layout { grid-template-columns:1fr; gap:40px; }
+  .proj-sidebar { position:static; }
+  .proj-stats-bar { grid-template-columns:repeat(2,1fr); }
+  .pstat:nth-child(2) { border-right:none; }
+  .proj-hero-label { padding:32px 24px; }
+}
+@media (max-width:600px) {
+  .proj-stats-bar { grid-template-columns:1fr 1fr; }
+  .proj-hero { height:70vh; }
+  .step { grid-template-columns:36px 1fr; gap:14px; }
+  .proj-nav-footer { flex-direction:column; align-items:flex-start; }
+  .proj-next { align-items:flex-start; }
+}

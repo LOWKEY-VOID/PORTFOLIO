@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Stock Predictor — ML model forecasting stock price trends with 90.07% accuracy using Naive Bayes, Neural Networks, and Linear Regression.">
+  <title>Stock Predictor — Ayyappan A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Back nav -->
+  <nav id="nav" class="scrolled">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-name">AYYAPPAN<span class="logo-dot">.</span> A</span>
+        <span class="logo-roles">Software Developer &nbsp;&middot;&nbsp; AI Engineer &nbsp;&middot;&nbsp; Data Scientist</span>
+      </a>
+      <a href="/#projects" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+        All Projects
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Image -->
+  <div class="proj-hero">
+    <img src="../images/stock.png" alt="Stock Predictor dashboard visualization" class="proj-hero-img">
+    <div class="proj-hero-overlay"></div>
+    <div class="proj-hero-label">
+      <span class="proj-hero-num">01 / 04</span>
+      <h1 class="proj-hero-title">Stock Predictor</h1>
+      <p class="proj-hero-role">Team Lead · Machine Learning</p>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <main class="proj-main">
+    <div class="wrap">
+
+      <!-- Quick stats bar -->
+      <div class="proj-stats-bar">
+        <div class="pstat">
+          <div class="pstat-val">90.07%</div>
+          <div class="pstat-lbl">Prediction Accuracy</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">3</div>
+          <div class="pstat-lbl">ML Algorithms Used</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">4 mo</div>
+          <div class="pstat-lbl">Development Time</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">Team Lead</div>
+          <div class="pstat-lbl">Role</div>
+        </div>
+      </div>
+
+      <div class="proj-layout">
+        <div class="proj-body">
+
+          <section class="proj-section">
+            <h2>Overview</h2>
+            <p>Stock Predictor is a machine learning pipeline trained to forecast short-term stock price trends from historical market data. The project explored three distinct algorithmic approaches — Naive Bayes, Neural Networks, and Linear Regression — and benchmarked them against each other to find the most reliable model for real-world equity trend classification.</p>
+            <p>As Team Lead, I drove the full pipeline: from raw data ingestion and feature engineering through to model evaluation and results presentation. The final Neural Network model achieved a <strong>90.07% trend accuracy</strong> on held-out test data.</p>
+          </section>
+
+          <section class="proj-section">
+            <h2>How It Works</h2>
+            <div class="proj-steps">
+              <div class="step">
+                <span class="step-num">01</span>
+                <div>
+                  <h4>Data Collection &amp; Cleaning</h4>
+                  <p>Historical OHLCV (Open, High, Low, Close, Volume) data was gathered and pre-processed — handling missing values, normalising price scales, and engineering lag features.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">02</span>
+                <div>
+                  <h4>Feature Engineering</h4>
+                  <p>Rolling averages, momentum indicators, RSI-style signals, and percentage change features were computed to give models meaningful inputs beyond raw price.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">03</span>
+                <div>
+                  <h4>Model Training &amp; Comparison</h4>
+                  <p>Three models were trained and evaluated — Naive Bayes (baseline), Linear Regression (trend direction), and a multi-layer Neural Network (highest performer).</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">04</span>
+                <div>
+                  <h4>Evaluation</h4>
+                  <p>Models were tested on unseen data using accuracy, precision, recall, and F1-score. The NN model achieved 90.07% accuracy on binary up/down trend prediction.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="proj-section">
+            <h2>Key Outcomes</h2>
+            <ul class="proj-outcomes">
+              <li>Achieved <strong>90.07% prediction accuracy</strong> on binary trend classification</li>
+              <li>Neural Network outperformed Naive Bayes by 11+ percentage points</li>
+              <li>Feature engineering significantly reduced model overfitting</li>
+              <li>Led a team end-to-end — from ideation through to final demo</li>
+            </ul>
+          </section>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="proj-sidebar">
+          <div class="sidebar-block">
+            <h4>Timeline</h4>
+            <p>Jun 2025 – Sept 2025</p>
+          </div>
+          <div class="sidebar-block">
+            <h4>Role</h4>
+            <p>Team Lead</p>
+          </div>
+          <div class="sidebar-block">
+            <h4>Tech Stack</h4>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Scikit-learn</span>
+              <span class="tag">TensorFlow</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">NumPy</span>
+              <span class="tag">Matplotlib</span>
+            </div>
+          </div>
+          <div class="sidebar-block">
+            <h4>Algorithms</h4>
+            <div class="tag-row">
+              <span class="tag">Naive Bayes</span>
+              <span class="tag">Neural Network</span>
+              <span class="tag">Linear Regression</span>
+            </div>
+          </div>
+          <a href="https://github.com/LOWKEY-VOID" target="_blank" rel="noopener" class="btn-fill sidebar-cta">
+            View on GitHub
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </aside>
+      </div>
+
+      <!-- Next project -->
+      <div class="proj-nav-footer">
+        <a href="/projects/cv-suite.html" class="proj-next">
+          <span class="pnf-label">Next Project</span>
+          <span class="pnf-title">Real-Time Computer Vision Suite →</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GitHub Profile Analyser — Web tool surfacing repository activity, language usage, and contribution trends via the GitHub REST API.">
+  <title>GitHub Profile Analyser — Ayyappan A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="nav" class="scrolled">
+    <div class="nav-inner">
+      <a href="/" class="logo">
+        <span class="logo-name">AYYAPPAN<span class="logo-dot">.</span> A</span>
+        <span class="logo-roles">Software Developer &nbsp;&middot;&nbsp; AI Engineer &nbsp;&middot;&nbsp; Data Scientist</span>
+      </a>
+      <a href="/#projects" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M5 12l7 7M5 12l7-7"/></svg>
+        All Projects
+      </a>
+    </div>
+  </nav>
+
+  <div class="proj-hero">
+    <img src="../images/github.png" alt="GitHub Profile Analyser analytics dashboard" class="proj-hero-img">
+    <div class="proj-hero-overlay"></div>
+    <div class="proj-hero-label">
+      <span class="proj-hero-num">04 / 04</span>
+      <h1 class="proj-hero-title">GitHub Profile<br>Analyser</h1>
+      <p class="proj-hero-role">Developer · API Integration</p>
+    </div>
+  </div>
+
+  <main class="proj-main">
+    <div class="wrap">
+
+      <div class="proj-stats-bar">
+        <div class="pstat">
+          <div class="pstat-val">REST API</div>
+          <div class="pstat-lbl">GitHub Powered</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">Real-Time</div>
+          <div class="pstat-lbl">Live Data Stats</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">Any</div>
+          <div class="pstat-lbl">Public GitHub Profile</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">2 mo</div>
+          <div class="pstat-lbl">Development Time</div>
+        </div>
+      </div>
+
+      <div class="proj-layout">
+        <div class="proj-body">
+
+          <section class="proj-section">
+            <h2>Overview</h2>
+            <p>GitHub Profile Analyser is a web tool that gives developers a rich, at-a-glance view of any public GitHub profile. Enter a username and the app instantly pulls live data via the GitHub REST API — surfacing repository stats, language distribution, contribution activity, and top projects in a clean, readable dashboard.</p>
+            <p>The motivation was simple: GitHub's own profile page buries the most interesting data. This tool surfaces it instantly, making it useful for recruiters evaluating candidates, developers comparing tech stacks, and engineers tracking their own growth.</p>
+          </section>
+
+          <section class="proj-section">
+            <h2>What It Analyses</h2>
+            <div class="proj-steps">
+              <div class="step">
+                <span class="step-num">01</span>
+                <div>
+                  <h4>Repository Activity</h4>
+                  <p>Pulls all public repositories and displays them by stars, forks, last updated, and primary language — giving a clear picture of a developer's output.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">02</span>
+                <div>
+                  <h4>Language Distribution</h4>
+                  <p>Aggregates bytes-of-code per language across all repositories and renders a proportional breakdown — immediately answering "what does this developer actually code in?"</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">03</span>
+                <div>
+                  <h4>Contribution Trends</h4>
+                  <p>Visualises commit frequency and contribution streaks, highlighting the developer's activity pattern over the past year.</p>
+                </div>
+              </div>
+              <div class="step">
+                <span class="step-num">04</span>
+                <div>
+                  <h4>Profile Summary Card</h4>
+                  <p>Generates a shareable summary card with follower count, total stars earned, public repos, and most-used language — ready to embed or screenshot.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="proj-section">
+            <h2>Key Outcomes</h2>
+            <ul class="proj-outcomes">
+              <li>Works for <strong>any public GitHub username</strong> — no login required</li>
+              <li>All data fetched live from the GitHub REST API — always up to date</li>
+              <li>Language breakdown calculated from actual repository byte counts</li>
+              <li>Clean, shareable profile summary output</li>
+            </ul>
+          </section>
+
+        </div>
+
+        <aside class="proj-sidebar">
+          <div class="sidebar-block">
+            <h4>Timeline</h4>
+            <p>Apr 2026 – May 2026</p>
+          </div>
+          <div class="sidebar-block">
+            <h4>Role</h4>
+            <p>Project Developer</p>
+          </div>
+          <div class="sidebar-block">
+            <h4>Tech Stack</h4>
+            <div class="tag-row">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">GitHub REST API</span>
+              <span class="tag">Chart.js</span>
+              <span class="tag">Fetch API</span>
+            </div>
+          </div>
+          <div class="sidebar-block">
+            <h4>Type</h4>
+            <div class="tag-row">
+              <span class="tag">Web App</span>
+              <span class="tag">API Integration</span>
+              <span class="tag">Analytics</span>
+            </div>
+          </div>
+          <a href="https://github.com/LOWKEY-VOID" target="_blank" rel="noopener" class="btn-fill sidebar-cta">
+            View on GitHub
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </a>
+        </aside>
+      </div>
+
+      <div class="proj-nav-footer">
+        <a href="/projects/ev-finder.html" class="proj-prev">← EV Charger Finder</a>
+        <a href="/#projects" class="proj-next">
+          <span class="pnf-label">Back to Portfolio</span>
+          <span class="pnf-title">All Projects ↑</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../app.js"></script>
+</body>
+</html>
