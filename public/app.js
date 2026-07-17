@@ -201,19 +201,29 @@ form.addEventListener('submit', async (e) => {
   submitBtn.classList.add('loading');
 
   try {
-    const res = await fetch('/api/contact', {
+    const res = await fetch('https://formsubmit.co/ajax/ayyappanarumugam2006@gmail.com', {
       method:  'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body:    JSON.stringify({ name, email, message }),
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name,
+        email,
+        message,
+        _subject: `📬 New Message from ${name} — Portfolio`,
+        _template: 'box',
+        _captcha: 'false'
+      }),
     });
     const data = await res.json();
 
-    if (data.success) {
+    if (data.success === 'true' || data.success === true) {
       formStatus.className = 'form-status success';
       formStatus.textContent = '✓  Message sent! I\'ll get back to you within 48 hours.';
       form.reset();
     } else {
-      throw new Error(data.error || 'Something went wrong.');
+      throw new Error('Something went wrong. Please try again.');
     }
   } catch (err) {
     formStatus.className = 'form-status error';
