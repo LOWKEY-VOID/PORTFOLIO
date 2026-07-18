@@ -134,7 +134,7 @@ nav.scrolled {
 .nav-right {
   display:flex;
   align-items:center;
-  gap:24px;
+  gap:36px;
 }
 .logo {
   display:inline-flex;
@@ -161,6 +161,7 @@ nav.scrolled {
 .navlinks a {
   font-size:13px; color:var(--muted); letter-spacing:0.3px;
   transition:color .2s ease;
+  white-space:nowrap;
 }
 .navlinks a:hover { color:var(--text); }
 .navlinks .nav-cta {
@@ -631,6 +632,12 @@ footer {
   transition:opacity .7s cubic-bezier(.19,1,.22,1), transform .7s cubic-bezier(.19,1,.22,1);
 }
 .reveal.visible { opacity:1; transform:translateY(0); }
+
+@media (max-width:1150px) {
+  .logo-roles { display:none; }
+  .navlinks { gap:24px; }
+  .nav-right { gap:24px; }
+}
 
 /* ── Responsive ─────────────────────────────── */
 @media (max-width:1024px) {
