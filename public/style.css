@@ -634,6 +634,9 @@ footer {
 
 /* ── Responsive ─────────────────────────────── */
 @media (max-width:1024px) {
+  .logo-roles { display:none; }
+  .navlinks { gap:20px; }
+  .nav-right { gap:16px; }
   .hero .wrap { grid-template-columns:1fr; }
   .terminal { display:none; }
   .about-grid { grid-template-columns:1fr; gap:48px; }
