@@ -42,28 +42,30 @@ window.addEventListener('scroll', () => {
 const menuToggle = document.getElementById('menuToggle');
 const navlinks   = document.getElementById('navlinks');
 
-menuToggle.addEventListener('click', () => {
-  const isOpen = navlinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', isOpen);
-  // Animate hamburger → X
-  const spans = menuToggle.querySelectorAll('span');
-  if (isOpen) {
-    spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
-    spans[1].style.transform = 'translateY(-6.5px) rotate(-45deg)';
-  } else {
-    spans[0].style.transform = '';
-    spans[1].style.transform = '';
-  }
-});
-
-// Close mobile menu on link click
-navlinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navlinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.querySelectorAll('span').forEach(s => s.style.transform = '');
+if (menuToggle && navlinks) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navlinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    // Animate hamburger → X
+    const spans = menuToggle.querySelectorAll('span');
+    if (isOpen) {
+      spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
+      spans[1].style.transform = 'translateY(-6.5px) rotate(-45deg)';
+    } else {
+      spans[0].style.transform = '';
+      spans[1].style.transform = '';
+    }
   });
-});
+
+  // Close mobile menu on link click
+  navlinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navlinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.querySelectorAll('span').forEach(s => s.style.transform = '');
+    });
+  });
+}
 
 // ── Scroll reveal ────────────────────────────
 const revealObserver = new IntersectionObserver((entries) => {
@@ -130,24 +132,28 @@ function typeLine() {
   setTimeout(typeLine, lineIdx % 3 === 0 ? 520 : 320);
 }
 
-// Start after a short delay
-setTimeout(typeLine, 800);
+// Start after a short delay if termBody exists
+if (termBody) {
+  setTimeout(typeLine, 800);
+}
 
 // ── Active nav link on scroll ─────────────────
 const sections = document.querySelectorAll('section[id], header[id], footer[id]');
 const navItems = document.querySelectorAll('.navlinks a');
 
-const activeObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navItems.forEach(a => a.classList.remove('active'));
-      const match = document.querySelector(`.navlinks a[href="#${entry.target.id}"]`);
-      if (match) match.classList.add('active');
-    }
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
+if (navItems.length > 0) {
+  const activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navItems.forEach(a => a.classList.remove('active'));
+        const match = document.querySelector(`.navlinks a[href="#${entry.target.id}"]`);
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
 
-sections.forEach(s => activeObserver.observe(s));
+  sections.forEach(s => activeObserver.observe(s));
+}
 
 // ── Contact Form ──────────────────────────────
 const form       = document.getElementById('contactForm');
@@ -157,79 +163,102 @@ const formStatus = document.getElementById('formStatus');
 function showError(fieldId, errorId, msg) {
   const field = document.getElementById(fieldId);
   const error = document.getElementById(errorId);
-  field.classList.add('error');
-  error.textContent = msg;
-  field.focus();
+  if (field && error) {
+    field.classList.add('error');
+    error.textContent = msg;
+    field.focus();
+  }
 }
 function clearError(fieldId, errorId) {
-  document.getElementById(fieldId).classList.remove('error');
-  document.getElementById(errorId).textContent = '';
+  const field = document.getElementById(fieldId);
+  const error = document.getElementById(errorId);
+  if (field && error) {
+    field.classList.remove('error');
+    error.textContent = '';
+  }
 }
 
-// Live clear on input
-['name', 'email', 'message'].forEach(id => {
-  document.getElementById(id).addEventListener('input', () => {
-    clearError(id, id + 'Error');
+if (form && submitBtn && formStatus) {
+  // Live clear on input
+  ['name', 'email', 'message'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.addEventListener('input', () => {
+        clearError(id, id + 'Error');
+        formStatus.className = 'form-status';
+        formStatus.textContent = '';
+      });
+    }
+  });
+
+  const validateForm = (name, email, message) => {
+    let valid = true;
+    if (!name.trim()) { showError('name','nameError','Name is required.'); valid = false; }
+    if (!email.trim()) { showError('email','emailError','Email is required.'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email','emailError','Enter a valid email.'); valid = false; }
+    if (!message.trim()) { showError('message','messageError','Message is required.'); valid = false; }
+    else if (message.length > 2000) { showError('message','messageError','Max 2000 characters.'); valid = false; }
+    return valid;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
     formStatus.className = 'form-status';
     formStatus.textContent = '';
-  });
-});
 
-function validateForm(name, email, message) {
-  let valid = true;
-  if (!name.trim()) { showError('name','nameError','Name is required.'); valid = false; }
-  if (!email.trim()) { showError('email','emailError','Email is required.'); valid = false; }
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email','emailError','Enter a valid email.'); valid = false; }
-  if (!message.trim()) { showError('message','messageError','Message is required.'); valid = false; }
-  else if (message.length > 2000) { showError('message','messageError','Max 2000 characters.'); valid = false; }
-  return valid;
+    const name    = document.getElementById('name').value;
+    const email   = document.getElementById('email').value;
+    const message = document.getElementById('message').value;
+
+    if (!validateForm(name, email, message)) return;
+
+    // Loading state
+    submitBtn.disabled = true;
+    submitBtn.classList.add('loading');
+
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/ayyappanarumugam2006@gmail.com', {
+        method:  'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: `📬 New Message from ${name} — Portfolio`,
+          _template: 'box',
+          _captcha: 'false'
+        }),
+      });
+      const data = await res.json();
+
+      if (data.success === 'true' || data.success === true) {
+        formStatus.className = 'form-status success';
+        formStatus.textContent = '✓  Message sent! I\'ll get back to you within 48 hours.';
+        form.reset();
+      } else {
+        throw new Error('Something went wrong. Please try again.');
+      }
+    } catch (err) {
+      formStatus.className = 'form-status error';
+      formStatus.textContent = '✕  ' + (err.message || 'Could not send message. Please email directly.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.classList.remove('loading');
+    }
+  });
 }
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  formStatus.className = 'form-status';
-  formStatus.textContent = '';
+// ── Theme Toggle Switch ──────────────────────
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+  });
+}
 
-  const name    = document.getElementById('name').value;
-  const email   = document.getElementById('email').value;
-  const message = document.getElementById('message').value;
-
-  if (!validateForm(name, email, message)) return;
-
-  // Loading state
-  submitBtn.disabled = true;
-  submitBtn.classList.add('loading');
-
-  try {
-    const res = await fetch('https://formsubmit.co/ajax/ayyappanarumugam2006@gmail.com', {
-      method:  'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        name,
-        email,
-        message,
-        _subject: `📬 New Message from ${name} — Portfolio`,
-        _template: 'box',
-        _captcha: 'false'
-      }),
-    });
-    const data = await res.json();
-
-    if (data.success === 'true' || data.success === true) {
-      formStatus.className = 'form-status success';
-      formStatus.textContent = '✓  Message sent! I\'ll get back to you within 48 hours.';
-      form.reset();
-    } else {
-      throw new Error('Something went wrong. Please try again.');
-    }
-  } catch (err) {
-    formStatus.className = 'form-status error';
-    formStatus.textContent = '✕  ' + (err.message || 'Could not send message. Please email directly.');
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.classList.remove('loading');
-  }
-});

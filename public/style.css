@@ -64,6 +64,7 @@
 [data-theme="light"] .marquee-track { color:#aeaeb2; }
 [data-theme="light"] #theme-toggle { border-color:var(--line); color:var(--muted); }
 [data-theme="light"] #theme-toggle:hover { border-color:var(--subtle); color:var(--text); }
+[data-theme="light"] .navlinks { background:rgba(245,245,247,0.98); border-bottom-color:var(--line); }
 [data-theme="light"] ::selection { background:#1d1d1f; color:#fff; }
 
 
@@ -130,6 +131,11 @@ nav.scrolled {
   max-width:1140px; margin:0 auto; padding:0 48px;
   height:60px; display:flex; align-items:center; justify-content:space-between;
 }
+.nav-right {
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
 .logo {
   display:inline-flex;
   flex-direction:column;
@@ -171,6 +177,43 @@ nav.scrolled {
   display:block; width:22px; height:1.5px;
   background:var(--text); border-radius:2px;
   transition:transform .3s ease, opacity .3s ease;
+}
+
+/* ── Theme Toggle ───────────────────────────── */
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  padding: 0;
+  outline: none;
+}
+#theme-toggle:hover {
+  background: var(--panel);
+  border-color: var(--subtle);
+  transform: scale(1.05);
+}
+#theme-toggle:active {
+  transform: scale(0.95);
+}
+#theme-toggle .moon-icon {
+  display: none;
+}
+#theme-toggle .sun-icon {
+  display: block;
+}
+[data-theme="light"] #theme-toggle .moon-icon {
+  display: block;
+}
+[data-theme="light"] #theme-toggle .sun-icon {
+  display: none;
 }
 
 /* ── Hero ───────────────────────────────────── */
@@ -599,6 +642,7 @@ footer {
 @media (max-width:768px) {
   .wrap { padding:0 24px; }
   .nav-inner { padding:0 24px; }
+  .nav-right { gap: 16px; }
   .scroll-hint { padding:0 24px 32px; }
   .navlinks { display:none; flex-direction:column; gap:0; position:fixed; top:60px; left:0; right:0; background:rgba(0,0,0,0.97); padding:16px 0; border-bottom:1px solid var(--line); }
   .navlinks.open { display:flex; }
