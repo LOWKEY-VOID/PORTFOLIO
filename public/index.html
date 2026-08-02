@@ -5,11 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Ayyappan A — AI-DS Engineer & Data Science student from Chennai. Training models, shipping full-stack apps, turning data into predictions people can trust.">
-  <meta property="og:title" content="Ayyappan A — AI-DS Engineer">
-  <meta property="og:description" content="AI & Data Science undergrad from Chennai building systems that learn.">
+    content="Ayyappan A — AI & Data Science Engineer from Chennai. Building ML models, computer vision systems, and modern full-stack web applications.">
+  <meta property="og:title" content="Ayyappan A — AI & Data Science Engineer">
+  <meta property="og:description" content="AI & Data Science undergrad from Chennai architecting systems that learn.">
   <meta property="og:type" content="website">
-  <title>Ayyappan A — AI-DS Engineer</title>
+  <title>Ayyappan A — AI &amp; Data Science Engineer</title>
 
   <!-- Fonts: Inter (body), Space Grotesk (display), JetBrains Mono (code) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,6 +17,9 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet">
+
+  <!-- Lenis Smooth Scroll Script -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
   <link rel="stylesheet" href="style.css">
   <script>
@@ -29,16 +32,15 @@
 
 <body>
 
-  <!-- ░░ CURSOR ░░ -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
+  <!-- Top Reading Scroll Progress Bar -->
+  <div class="scroll-progress-bar" id="scrollProgress"></div>
 
   <!-- ░░ NAV ░░ -->
   <nav id="nav">
     <div class="nav-inner">
       <a href="#hero" class="logo" aria-label="Home">
         <span class="logo-name">AYYAPPAN<span class="logo-dot">.</span> A</span>
-        <span class="logo-roles">AI &amp; Software Developer</span>
+        <span class="logo-roles">AI &amp; Software Engineer</span>
       </a>
       <div class="nav-right">
         <ul class="navlinks" id="navlinks">
@@ -75,30 +77,34 @@
 
   <!-- ░░ HERO ░░ -->
   <section id="hero" class="hero">
-    <div class="hero-bg-text" aria-hidden="true">AI</div>
+    <div class="hero-bg-grid" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-inner">
         <div class="hero-label reveal">
-          <span class="status-dot"></span> Available · Chennai, India
+          <span class="status-dot"></span> AVAILABLE FOR OPPORTUNITIES · CHENNAI, INDIA
         </div>
         <h1 class="hero-heading reveal">
-          Building<br>
-          <em>systems</em><br>
-          that learn.
+          <span class="reveal-text-line">Architecting</span>
+          <span class="reveal-text-line">intelligent <span class="gradient-text">systems</span></span>
+          <span class="reveal-text-line">that <span id="heroCycler" class="hero-cycler">learn.</span></span>
         </h1>
         <p class="hero-sub reveal">
-          Ayyappan A — AI &amp; Data Science engineer from Chennai.<br>
-          Training models, shipping full-stack apps, and turning messy data<br>
-          into <strong>predictions people can trust.</strong>
+          Ayyappan A — AI &amp; Data Science Engineer bridging high-performance machine learning models, computer vision systems, and modern full-stack web software into real-world applications.
         </p>
         <div class="hero-actions reveal">
-          <a href="#projects" class="btn-fill">View Projects</a>
-          <a href="/Ayyappan_Resume.pdf" download="Ayyappan_Resume.pdf" class="btn-line">My CV</a>
-          <a href="#contact" class="btn-line">Get in Touch</a>
+          <a href="#projects" class="btn-fill">
+            <span>Explore Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn-line">Direct Line</a>
+          <a href="/Ayyappan_Resume.pdf" download="Ayyappan_Resume.pdf" class="btn-line btn-cv">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>CV</span>
+          </a>
         </div>
         <div class="hero-chips reveal">
-          <span class="chip">B.Tech AI &amp; Data Science</span>
-          <span class="chip">CGPA 7.64 / 10</span>
+          <span class="chip"><span class="chip-dot"></span> B.Tech AI &amp; Data Science</span>
+          <span class="chip"><span class="chip-dot"></span> CGPA 7.64 / 10</span>
           <a href="https://github.com/LOWKEY-VOID" target="_blank" rel="noopener" class="chip chip-link">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
               <path
@@ -109,17 +115,86 @@
         </div>
       </div>
 
-      <!-- Terminal widget -->
-      <div class="terminal reveal" role="region" aria-label="Code terminal">
-        <div class="terminal-bar">
-          <div class="t-dots">
-            <span class="t-dot red"></span>
-            <span class="t-dot yellow"></span>
-            <span class="t-dot green"></span>
+      <!-- Engineering Performance Hub -->
+      <div class="hero-hub reveal" role="region" aria-label="Engineering metrics hub">
+        <div class="hub-header">
+          <div class="hub-tabs">
+            <button class="hub-tab active" data-tab="metrics">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+              Metrics
+            </button>
+            <button class="hub-tab" data-tab="stack">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              Stack
+            </button>
+            <button class="hub-tab" data-tab="code">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              Terminal
+            </button>
           </div>
-          <span class="t-label">model_metrics.py</span>
+          <span class="hub-badge"><span class="pulse-dot"></span> LIVE ENGINE</span>
         </div>
-        <div class="terminal-body" id="termBody"></div>
+
+        <div class="hub-content">
+          <!-- Tab 1: Metrics -->
+          <div class="tab-panel active" id="tab-metrics">
+            <div class="metric-card">
+              <div class="mc-info">
+                <span class="mc-title">Stock Trend Prediction</span>
+                <span class="mc-val">90.07%</span>
+              </div>
+              <div class="mc-bar"><div class="mc-progress" style="width: 90.07%;"></div></div>
+              <span class="mc-sub">Neural Network / Naive Bayes / LinReg</span>
+            </div>
+            <div class="metric-card">
+              <div class="mc-info">
+                <span class="mc-title">Real-Time Vision Suite</span>
+                <span class="mc-val">20+ FPS</span>
+              </div>
+              <div class="mc-bar"><div class="mc-progress" style="width: 88%;"></div></div>
+              <span class="mc-sub">85–90% Real-Time Detection Accuracy</span>
+            </div>
+            <div class="metric-grid-2">
+              <div class="mini-stat">
+                <span class="ms-num">5×</span>
+                <span class="ms-label">NPTEL Certifications</span>
+              </div>
+              <div class="mini-stat">
+                <span class="ms-num">Finalist</span>
+                <span class="ms-label">National Hackathons</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Stack -->
+          <div class="tab-panel" id="tab-stack">
+            <div class="stack-categories">
+              <div class="sc-group">
+                <span class="sc-label">AI &amp; Data Science</span>
+                <div class="sc-pills">
+                  <span>Python</span><span>PyTorch</span><span>Scikit-learn</span><span>OpenCV</span><span>Pandas</span>
+                </div>
+              </div>
+              <div class="sc-group">
+                <span class="sc-label">Web &amp; Full Stack</span>
+                <div class="sc-pills">
+                  <span>JavaScript</span><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span>
+                </div>
+              </div>
+              <div class="sc-group">
+                <span class="sc-label">Cloud &amp; DevOps</span>
+                <div class="sc-pills">
+                  <span>AWS</span><span>Docker</span><span>Git</span><span>REST APIs</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Terminal Code -->
+          <div class="tab-panel" id="tab-code">
+            <div class="terminal-body" id="termBody"></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -174,8 +249,7 @@
             <p>I've interned across the stack: training a <strong>diabetes prediction model</strong> on health data, and
               separately delivering <strong>full-stack web applications</strong> end to end. That mix is intentional — I
               want to own a project from the model to the UI that ships it.</p>
-            <p>Outside coursework, I lead my team Participated like and won many national-level hackathons </strong>, and also i had organized
-              many of my inter-college tech events.</p>
+            <p>Outside coursework, I lead my team participating in and winning national-level hackathons, and I have also organized many inter-college tech events.</p>
           </div>
         </div>
         <div class="about-right">
@@ -434,71 +508,105 @@
     </div>
   </section>
 
-  <!-- ░░ CONTACT ░░ -->
+  <!-- ░░ CONTACT PORTAL ░░ -->
   <section id="contact" class="section contact-section">
     <div class="wrap">
-      <div class="contact-inner">
-        <div class="contact-left">
-          <div class="section-label reveal">06 — Contact</div>
-          <h2 class="section-heading reveal">Let's build<br>something that<br><em>learns.</em></h2>
-          <p class="contact-sub reveal">Open to internships, research collaborations, and interesting problems. Drop a
-            message — I'll get back within 48 hours.</p>
+      <div class="contact-header reveal">
+        <div class="section-label">06 — Contact Portal</div>
+        <h2 class="section-heading">Initiate<br><em>collaboration.</em></h2>
+        <p class="contact-sub">Have a project, internship opportunity, or AI research idea? Choose a topic below or reach out directly.</p>
+      </div>
 
-          <div class="contact-links reveal">
-            <a href="mailto:ayyappanarumugam2006@gmail.com" class="contact-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                <polyline points="22,6 12,13 2,6" />
-              </svg>
-              <div>
-                <div class="cl-label">Email</div>
-                <div class="cl-value">ayyappanarumugam2006@gmail.com</div>
+      <div class="contact-hub-grid">
+        <!-- Left Column: Direct Channels & Guarantee -->
+        <div class="contact-card-left reveal">
+          <div class="avail-badge">
+            <span class="status-dot"></span>
+            <span>GUARANTEED RESPONSE WITHIN 24 HOURS</span>
+          </div>
+
+          <div class="direct-email-box">
+            <span class="deb-label">Direct Email</span>
+            <div class="deb-row">
+              <span class="deb-address">ayyappanarumugam2006@gmail.com</span>
+              <button id="copyEmailBtn" class="copy-btn" aria-label="Copy email address" title="Copy email address">
+                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="check-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><polyline points="20 6 9 17 4 12"/></svg>
+                <span id="copyBtnText">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="contact-links-grid">
+            <a href="mailto:ayyappanarumugam2006@gmail.com" class="c-link-card">
+              <div class="cl-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
               </div>
-            </a>
-            <a href="https://github.com/LOWKEY-VOID" target="_blank" rel="noopener" class="contact-link">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                  d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
-              </svg>
-              <div>
-                <div class="cl-label">GitHub</div>
-                <div class="cl-value">github.com/LOWKEY-VOID</div>
+              <div class="cl-text">
+                <span class="cl-title">Email Me</span>
+                <span class="cl-sub">Send direct message</span>
               </div>
+              <svg class="cl-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </a>
-            <div class="contact-link contact-link-info">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                <circle cx="12" cy="10" r="3" />
-              </svg>
-              <div>
-                <div class="cl-label">Location</div>
-                <div class="cl-value">Chennai, Tamil Nadu, India</div>
+
+            <a href="https://github.com/LOWKEY-VOID" target="_blank" rel="noopener" class="c-link-card">
+              <div class="cl-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              </div>
+              <div class="cl-text">
+                <span class="cl-title">GitHub Profile</span>
+                <span class="cl-sub">@LOWKEY-VOID</span>
+              </div>
+              <svg class="cl-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+
+            <div class="c-link-card c-link-info">
+              <div class="cl-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="cl-text">
+                <span class="cl-title">Based In</span>
+                <span class="cl-sub">Chennai, Tamil Nadu, India</span>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="contact-right reveal">
+        <!-- Right Column: Interactive Form & Topic Pills -->
+        <div class="contact-card-right reveal">
           <form class="contact-form" id="contactForm" novalidate>
+            <div class="topic-selector">
+              <span class="ts-label">Select Inquiry Topic</span>
+              <div class="topic-pills">
+                <button type="button" class="topic-pill active" data-topic="Internship / Hiring">💼 Internship / Hiring</button>
+                <button type="button" class="topic-pill" data-topic="AI & ML Project">🤖 AI &amp; ML Project</button>
+                <button type="button" class="topic-pill" data-topic="Full Stack Dev">🌐 Full Stack Dev</button>
+                <button type="button" class="topic-pill" data-topic="General Inquiry">☕ General Connect</button>
+              </div>
+            </div>
+
             <div class="form-row">
               <div class="form-field">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Your full name" required autocomplete="name">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name">
                 <span class="field-error" id="nameError"></span>
               </div>
               <div class="form-field">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="you@email.com" required autocomplete="email">
+                <label for="email">Your Email</label>
+                <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email">
                 <span class="field-error" id="emailError"></span>
               </div>
             </div>
+
             <div class="form-field">
-              <label for="message">Message</label>
-              <textarea id="message" name="message"
-                placeholder="What's on your mind? Internship opportunity, collaboration, or just hello — all welcome."
-                rows="6" required></textarea>
+              <div class="ff-header">
+                <label for="message">Message</label>
+                <span class="char-count" id="charCount">0 / 2000</span>
+              </div>
+              <textarea id="message" name="message" placeholder="Hi Ayyappan, I'd like to discuss an internship or collaboration..." rows="5" required maxlength="2000"></textarea>
               <span class="field-error" id="messageError"></span>
             </div>
+
             <button type="submit" class="btn-submit" id="submitBtn">
               <span class="btn-text">Send Message</span>
               <span class="btn-icon">
@@ -526,7 +634,7 @@
           <a href="mailto:ayyappanarumugam2006@gmail.com">Email</a>
           <a href="#hero">Back to top ↑</a>
         </div>
-        <div class="footer-copy">© 2026 Ayyappan A · Built with intent, not a template.</div>
+        <div class="footer-copy">© 2026 Ayyappan A · Built with intent &amp; engineering precision.</div>
       </div>
     </div>
   </footer>

@@ -2,51 +2,85 @@
 
 'use strict';
 
-// ── Custom Cursor ────────────────────────────
-const cursor     = document.getElementById('cursor');
-const cursorRing = document.getElementById('cursorRing');
-let mx = -100, my = -100, rx = -100, ry = -100;
+// ── 1. Lenis Smooth Scroll Engine ────────────
+let lenis = null;
+if (typeof Lenis !== 'undefined') {
+  lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    smoothTouch: false,
+  });
 
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cursor.style.left = mx + 'px';
-  cursor.style.top  = my + 'px';
-});
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+}
 
-// Smooth ring follow
-(function animateRing() {
-  rx += (mx - rx) * 0.12;
-  ry += (my - ry) * 0.12;
-  cursorRing.style.left = rx + 'px';
-  cursorRing.style.top  = ry + 'px';
-  requestAnimationFrame(animateRing);
-})();
-
-// Hide cursor when leaving window
-document.addEventListener('mouseleave', () => {
-  cursor.style.opacity     = '0';
-  cursorRing.style.opacity = '0';
-});
-document.addEventListener('mouseenter', () => {
-  cursor.style.opacity     = '1';
-  cursorRing.style.opacity = '1';
-});
-
-// ── Nav scroll effect ────────────────────────
+// ── 2. Top Scroll Progress Bar & Nav Scroll ──
+const scrollProgress = document.getElementById('scrollProgress');
 const nav = document.getElementById('nav');
+
 window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 20);
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  
+  if (scrollProgress) {
+    scrollProgress.style.width = progress + '%';
+  }
+
+  if (nav) {
+    nav.classList.toggle('scrolled', scrollTop > 20);
+  }
 }, { passive: true });
 
-// ── Mobile menu ──────────────────────────────
+// ── 3. Dynamic Hero Word Cycler ──────────────
+const heroCycler = document.getElementById('heroCycler');
+if (heroCycler) {
+  const words = ['learn.', 'predict.', 'scale.', 'deliver.'];
+  let wordIdx = 0;
+
+  setInterval(() => {
+    heroCycler.style.opacity = '0';
+    heroCycler.style.transform = 'translateY(-12px)';
+
+    setTimeout(() => {
+      wordIdx = (wordIdx + 1) % words.length;
+      heroCycler.textContent = words[wordIdx];
+      heroCycler.style.opacity = '1';
+      heroCycler.style.transform = 'translateY(0)';
+    }, 300);
+  }, 2600);
+}
+
+// ── 4. Engineering Hub Tabs ──────────────────
+const hubTabs = document.querySelectorAll('.hub-tab');
+const tabPanels = document.querySelectorAll('.tab-panel');
+
+hubTabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const targetId = 'tab-' + tab.dataset.tab;
+
+    hubTabs.forEach(t => t.classList.remove('active'));
+    tabPanels.forEach(p => p.classList.remove('active'));
+
+    tab.classList.add('active');
+    const targetPanel = document.getElementById(targetId);
+    if (targetPanel) targetPanel.classList.add('active');
+  });
+});
+
+// ── 5. Mobile Menu Toggle ────────────────────
 const menuToggle = document.getElementById('menuToggle');
-const navlinks   = document.getElementById('navlinks');
+const navlinks = document.getElementById('navlinks');
 
 if (menuToggle && navlinks) {
   menuToggle.addEventListener('click', () => {
     const isOpen = navlinks.classList.toggle('open');
     menuToggle.setAttribute('aria-expanded', isOpen);
-    // Animate hamburger → X
     const spans = menuToggle.querySelectorAll('span');
     if (isOpen) {
       spans[0].style.transform = 'translateY(6.5px) rotate(45deg)';
@@ -57,7 +91,6 @@ if (menuToggle && navlinks) {
     }
   });
 
-  // Close mobile menu on link click
   navlinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       navlinks.classList.remove('open');
@@ -67,36 +100,55 @@ if (menuToggle && navlinks) {
   });
 }
 
-// ── Scroll reveal ────────────────────────────
+// ── 6. Scroll Reveal Observer ─────────────────
 const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      // Stagger siblings within same parent
-      const siblings = Array.from(entry.target.parentElement.querySelectorAll('.reveal:not(.visible)'));
+      const parent = entry.target.parentElement;
+      const siblings = Array.from(parent ? parent.querySelectorAll('.reveal:not(.visible)') : []);
       const idx = siblings.indexOf(entry.target);
       setTimeout(() => {
         entry.target.classList.add('visible');
-      }, idx * 80);
+      }, Math.max(0, idx * 80));
       revealObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.1 });
 
 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-// ── Terminal typewriter ───────────────────────
+// ── 7. 3D Card Tilt Effect for Project Cards ─
+document.querySelectorAll('.proj-card, .stat-block, .ach-card, .c-link-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = ((y - centerY) / centerY) * -4;
+    const rotateY = ((x - centerX) / centerX) * 4;
+
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+  });
+});
+
+// ── 8. Terminal Typewriter ───────────────────
 const termLines = [
-  { type: 'cmd',  text: 'load_model(', arg: "'stock_predictor'", tail: ')' },
-  { type: 'kv',   key: 'status',       val: 'ready' },
-  { type: 'kv',   key: 'accuracy',     val: '90.07%' },
-  { type: 'kv',   key: 'algorithm',    val: 'neural_network' },
-  { type: 'cmd',  text: 'load_model(', arg: "'cv_suite'",        tail: ')' },
-  { type: 'kv',   key: 'detection',    val: '85–90%' },
-  { type: 'kv',   key: 'fps',          val: '20+' },
-  { type: 'cmd',  text: 'get_profile()',arg: '',                 tail: '' },
-  { type: 'kv',   key: 'name',         val: '"Ayyappan A"' },
-  { type: 'kv',   key: 'status',       val: '"open_to_internships"' },
-  { type: 'kv',   key: 'grad_year',    val: '2027' },
+  { type: 'cmd', text: 'load_model(', arg: "'stock_predictor'", tail: ')' },
+  { type: 'kv', key: 'status', val: 'ready' },
+  { type: 'kv', key: 'accuracy', val: '90.07%' },
+  { type: 'kv', key: 'algorithm', val: 'neural_network' },
+  { type: 'cmd', text: 'load_model(', arg: "'cv_suite'", tail: ')' },
+  { type: 'kv', key: 'detection', val: '85–90%' },
+  { type: 'kv', key: 'fps', val: '20+' },
+  { type: 'cmd', text: 'get_profile()', arg: '', tail: '' },
+  { type: 'kv', key: 'name', val: '"Ayyappan A"' },
+  { type: 'kv', key: 'status', val: '"open_to_opportunities"' },
+  { type: 'kv', key: 'grad_year', val: '2027' },
 ];
 
 const termBody = document.getElementById('termBody');
@@ -104,6 +156,7 @@ let lineIdx = 0;
 
 function buildLine(l) {
   const div = document.createElement('div');
+  div.className = 't-line';
   if (l.type === 'cmd') {
     div.innerHTML =
       `<span class="t-prompt">❯</span> ` +
@@ -113,31 +166,31 @@ function buildLine(l) {
   } else {
     div.innerHTML =
       `  <span class="t-key">${l.key}</span>` +
-      `<span style="color:#3d3d3f"> = </span>` +
+      `<span style="color:var(--muted)"> = </span>` +
       `<span class="t-val">${l.val}</span>`;
   }
   return div;
 }
 
 function typeLine() {
+  if (!termBody) return;
   if (lineIdx >= termLines.length) {
-    // Final blinking cursor
     const end = document.createElement('div');
+    end.className = 't-line';
     end.innerHTML = `<span class="t-prompt">❯</span> <span class="t-caret"></span>`;
     termBody.appendChild(end);
     return;
   }
   termBody.appendChild(buildLine(termLines[lineIdx]));
   lineIdx++;
-  setTimeout(typeLine, lineIdx % 3 === 0 ? 520 : 320);
+  setTimeout(typeLine, lineIdx % 3 === 0 ? 450 : 250);
 }
 
-// Start after a short delay if termBody exists
 if (termBody) {
-  setTimeout(typeLine, 800);
+  setTimeout(typeLine, 600);
 }
 
-// ── Active nav link on scroll ─────────────────
+// ── 9. Active Nav Link Observer ──────────────
 const sections = document.querySelectorAll('section[id], header[id], footer[id]');
 const navItems = document.querySelectorAll('.navlinks a');
 
@@ -155,10 +208,62 @@ if (navItems.length > 0) {
   sections.forEach(s => activeObserver.observe(s));
 }
 
-// ── Contact Form ──────────────────────────────
-const form       = document.getElementById('contactForm');
-const submitBtn  = document.getElementById('submitBtn');
+// ── 10. Copy Email Action ────────────────────
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+const copyBtnText = document.getElementById('copyBtnText');
+if (copyEmailBtn && copyBtnText) {
+  const emailStr = 'ayyappanarumugam2006@gmail.com';
+  const copyIcon = copyEmailBtn.querySelector('.copy-icon');
+  const checkIcon = copyEmailBtn.querySelector('.check-icon');
+
+  copyEmailBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(emailStr);
+      copyBtnText.textContent = 'Copied!';
+      if (copyIcon) copyIcon.style.display = 'none';
+      if (checkIcon) checkIcon.style.display = 'inline-block';
+      copyEmailBtn.classList.add('copied');
+
+      setTimeout(() => {
+        copyBtnText.textContent = 'Copy';
+        if (copyIcon) copyIcon.style.display = 'inline-block';
+        if (checkIcon) checkIcon.style.display = 'none';
+        copyEmailBtn.classList.remove('copied');
+      }, 2500);
+    } catch (err) {
+      console.error('Failed to copy email:', err);
+    }
+  });
+}
+
+// ── 11. Contact Form & Topic Selector ────────
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
 const formStatus = document.getElementById('formStatus');
+const messageTextarea = document.getElementById('message');
+const charCount = document.getElementById('charCount');
+const topicPills = document.querySelectorAll('.topic-pill');
+
+let selectedTopic = 'Internship / Hiring';
+
+topicPills.forEach(pill => {
+  pill.addEventListener('click', () => {
+    topicPills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    selectedTopic = pill.dataset.topic;
+
+    if (messageTextarea && (!messageTextarea.value || messageTextarea.value.startsWith("Topic:"))) {
+      messageTextarea.placeholder = `Hi Ayyappan, I'd like to discuss [${selectedTopic}]...`;
+    }
+  });
+});
+
+if (messageTextarea && charCount) {
+  messageTextarea.addEventListener('input', () => {
+    const len = messageTextarea.value.length;
+    charCount.textContent = `${len} / 2000`;
+  });
+}
 
 function showError(fieldId, errorId, msg) {
   const field = document.getElementById(fieldId);
@@ -169,6 +274,7 @@ function showError(fieldId, errorId, msg) {
     field.focus();
   }
 }
+
 function clearError(fieldId, errorId) {
   const field = document.getElementById(fieldId);
   const error = document.getElementById(errorId);
@@ -179,7 +285,6 @@ function clearError(fieldId, errorId) {
 }
 
 if (form && submitBtn && formStatus) {
-  // Live clear on input
   ['name', 'email', 'message'].forEach(id => {
     const el = document.getElementById(id);
     if (el) {
@@ -193,11 +298,11 @@ if (form && submitBtn && formStatus) {
 
   const validateForm = (name, email, message) => {
     let valid = true;
-    if (!name.trim()) { showError('name','nameError','Name is required.'); valid = false; }
-    if (!email.trim()) { showError('email','emailError','Email is required.'); valid = false; }
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email','emailError','Enter a valid email.'); valid = false; }
-    if (!message.trim()) { showError('message','messageError','Message is required.'); valid = false; }
-    else if (message.length > 2000) { showError('message','messageError','Max 2000 characters.'); valid = false; }
+    if (!name.trim()) { showError('name', 'nameError', 'Name is required.'); valid = false; }
+    if (!email.trim()) { showError('email', 'emailError', 'Email is required.'); valid = false; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError('email', 'emailError', 'Enter a valid email address.'); valid = false; }
+    if (!message.trim()) { showError('message', 'messageError', 'Message is required.'); valid = false; }
+    else if (message.length > 2000) { showError('message', 'messageError', 'Max 2000 characters.'); valid = false; }
     return valid;
   };
 
@@ -206,19 +311,19 @@ if (form && submitBtn && formStatus) {
     formStatus.className = 'form-status';
     formStatus.textContent = '';
 
-    const name    = document.getElementById('name').value;
-    const email   = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const rawMessage = document.getElementById('message').value;
+    const message = `[Topic: ${selectedTopic}]\n\n${rawMessage}`;
 
-    if (!validateForm(name, email, message)) return;
+    if (!validateForm(name, email, rawMessage)) return;
 
-    // Loading state
     submitBtn.disabled = true;
     submitBtn.classList.add('loading');
 
     try {
       const res = await fetch('https://formsubmit.co/ajax/ayyappanarumugam2006@gmail.com', {
-        method:  'POST',
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
@@ -227,7 +332,7 @@ if (form && submitBtn && formStatus) {
           name,
           email,
           message,
-          _subject: `📬 New Message from ${name} — Portfolio`,
+          _subject: `📬 Portfolio Inquiry [${selectedTopic}] from ${name}`,
           _template: 'box',
           _captcha: 'false'
         }),
@@ -236,14 +341,15 @@ if (form && submitBtn && formStatus) {
 
       if (data.success === 'true' || data.success === true) {
         formStatus.className = 'form-status success';
-        formStatus.textContent = '✓  Message sent! I\'ll get back to you within 48 hours.';
+        formStatus.textContent = '✓ Message sent! I will respond within 24 hours.';
         form.reset();
+        if (charCount) charCount.textContent = '0 / 2000';
       } else {
         throw new Error('Something went wrong. Please try again.');
       }
     } catch (err) {
       formStatus.className = 'form-status error';
-      formStatus.textContent = '✕  ' + (err.message || 'Could not send message. Please email directly.');
+      formStatus.textContent = '✕ ' + (err.message || 'Could not send message. Please email directly.');
     } finally {
       submitBtn.disabled = false;
       submitBtn.classList.remove('loading');
@@ -251,7 +357,7 @@ if (form && submitBtn && formStatus) {
   });
 }
 
-// ── Theme Toggle Switch ──────────────────────
+// ── 12. Theme Toggle Switch ──────────────────
 const themeToggle = document.getElementById('theme-toggle');
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
@@ -261,4 +367,3 @@ if (themeToggle) {
     localStorage.setItem('theme', newTheme);
   });
 }
-
