@@ -2,22 +2,19 @@
 
 'use strict';
 
-// ── 1. Lenis Smooth Scroll Engine ────────────
-let lenis = null;
-if (typeof Lenis !== 'undefined') {
-  lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    smoothTouch: false,
+// ── 1. Smooth Anchor Navigation ──────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const targetId = this.getAttribute('href');
+    if (targetId === '#') return;
+    const targetElement = document.querySelector(targetId);
+    if (targetElement) {
+      e.preventDefault();
+      targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
+});
 
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-}
 
 // ── 2. Top Scroll Progress Bar & Nav Scroll ──
 const scrollProgress = document.getElementById('scrollProgress');
