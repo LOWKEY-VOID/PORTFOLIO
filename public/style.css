@@ -8,16 +8,16 @@
 :root {
   --black:   #000000;
   --white:   #ffffff;
-  --bg:      #050507;
-  --panel:   #0d0d12;
-  --panel-2: #14141d;
-  --line:    #242430;
-  --line-2:  #181824;
+  --bg:      #000000;
+  --panel:   #0d0d0d;
+  --panel-2: #141414;
+  --line:    #2a2a2a;
+  --line-2:  #1a1a1a;
   --text:    #f5f5f7;
-  --muted:   #8a8a98;
-  --subtle:  #444454;
-  --accent:  #38bdf8;
-  --accent-glow: rgba(56, 189, 248, 0.15);
+  --muted:   #86868b;
+  --subtle:  #3d3d3f;
+  --accent:  #ffffff;
+  --accent-glow: rgba(255, 255, 255, 0.15);
   --radius:  12px;
   --radius-lg: 20px;
   --font-body: 'Inter', system-ui, sans-serif;
@@ -107,7 +107,7 @@ input, textarea, button { font-family:inherit; }
   left: 0;
   height: 3px;
   width: 0%;
-  background: linear-gradient(90deg, #38bdf8, #818cf8, #c084fc);
+  background: #ffffff;
   z-index: 1000;
   transition: width 0.1s linear;
 }
@@ -339,7 +339,7 @@ nav.scrolled {
 }
 .pulse-dot {
   width:6px; height:6px; border-radius:50%;
-  background:#38bdf8; box-shadow:0 0 8px #38bdf8;
+  background:#4ade80; box-shadow:0 0 8px #4ade80;
   animation:pulse 2s infinite;
 }
 
@@ -357,7 +357,7 @@ nav.scrolled {
 .mc-title { font-family:var(--font-display); font-size:13.5px; font-weight:600; color:var(--text); }
 .mc-val { font-family:var(--font-mono); font-size:14px; font-weight:700; color:var(--text); }
 .mc-bar { height:5px; background:var(--line); border-radius:10px; overflow:hidden; }
-.mc-progress { height:100%; background:linear-gradient(90deg, #38bdf8, #818cf8); border-radius:10px; }
+.mc-progress { height:100%; background:linear-gradient(90deg, #ffffff, #86868b); border-radius:10px; }
 .mc-sub { font-family:var(--font-mono); font-size:11px; color:var(--muted); }
 
 .metric-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
@@ -710,7 +710,7 @@ a.proj-card { display:block; color:inherit; }
 }
 .form-field input::placeholder, .form-field textarea::placeholder { color:var(--subtle); }
 .form-field input:focus, .form-field textarea:focus {
-  outline:none; border-color:var(--accent);
+  outline:none; border-color:#ffffff;
   background:var(--panel);
 }
 .form-field input.error, .form-field textarea.error { border-color:#ef4444; }
